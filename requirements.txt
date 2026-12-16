@@ -2,3 +2,5 @@ requests==2.*
 beautifulsoup4==4.*
 markdownify==1.*
 tiktoken==0.*
+openai==3.*
+python-dotenv==1.*

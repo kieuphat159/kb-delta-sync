@@ -42,7 +42,8 @@ def test_failed_page_raises_instead_of_returning_partial_list(serve):
         zendesk.fetch_articles()
 
 
-def test_short_crawl_raises(serve):
-    serve(FakeResponse([1, 2], count=3))
+@pytest.mark.parametrize("ids, count", [([1, 2], 3), ([], 0)])
+def test_short_or_empty_crawl_raises(serve, ids, count):
+    serve(FakeResponse(ids, count=count))
     with pytest.raises(RuntimeError, match="Incomplete"):
         zendesk.fetch_articles()

@@ -34,6 +34,6 @@ def fetch_articles() -> list[dict]:
         articles.update((article["id"], article) for article in page["articles"])
         url, params = page["next_page"], None  # next_page already carries the query
 
-    if len(articles) < page["count"]:
+    if not articles or len(articles) < page["count"]:
         raise RuntimeError(f"Incomplete crawl: got {len(articles)} of {page['count']} articles")
     return [article for article in articles.values() if not article["draft"]]
