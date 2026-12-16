@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY main.py .
 COPY kbsync kbsync
 
-RUN useradd --create-home app && mkdir data && chown app data
+RUN useradd --create-home --uid 1000 app && mkdir data && chown app data
 USER app
 
 CMD ["python", "main.py"]

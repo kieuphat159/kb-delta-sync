@@ -39,7 +39,7 @@ docker push "$IMAGE"
 gcloud run jobs deploy "$JOB" --image "$IMAGE" --region "$REGION" \
   --service-account "$ACCOUNT" --set-secrets API_KEY=kb-api-key:latest \
   --set-env-vars LOG_DIR=/logs \
-  --add-volume "name=logs,type=cloud-storage,bucket=$LOG_BUCKET" \
+  --add-volume "name=logs,type=cloud-storage,bucket=$LOG_BUCKET,mount-options=uid=1000;gid=1000" \
   --add-volume-mount volume=logs,mount-path=/logs \
   --task-timeout 30m --max-retries 1
 gcloud run jobs add-iam-policy-binding "$JOB" --region "$REGION" \
