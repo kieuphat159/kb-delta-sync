@@ -3,6 +3,7 @@
 import logging
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -31,10 +32,20 @@ def write_documents(documents: list[Document], directory: Path) -> None:
         path.write_text(doc.content, encoding="utf-8", newline="\n")
 
 
-def main() -> int:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+def configure_logging() -> None:
+    """Log to the console and, when LOG_DIR is set, to one file per run plus latest.log."""
+    handlers: list[logging.Handler] = [logging.StreamHandler()]
+    if log_dir := os.getenv("LOG_DIR"):
+        name = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ.log")
+        for path, mode in ((Path(log_dir) / name, "a"), (Path(log_dir) / "latest.log", "w")):
+            handlers.append(logging.FileHandler(path, mode=mode, encoding="utf-8"))
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", handlers=handlers
+    )
     logging.getLogger("httpx2").setLevel(logging.WARNING)  # one line per request otherwise
-    load_dotenv()
+
+
+def run() -> int:
     api_key = os.getenv("API_KEY")
     if not api_key:
         log.error("API_KEY is not set")
@@ -55,6 +66,16 @@ def main() -> int:
         result.added + result.updated, result.chunks, store.id,
     )
     return 1 if result.failed else 0
+
+
+def main() -> int:
+    load_dotenv()
+    configure_logging()
+    try:
+        return run()
+    except Exception:  # record the reason in the run log, not only on stderr
+        log.exception("run aborted")
+        return 1
 
 
 if __name__ == "__main__":
