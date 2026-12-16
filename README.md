@@ -1,19 +1,28 @@
 # kb-delta-sync
 
-Scrapes a public help center, normalizes each article to Markdown, and (next step) syncs only the changes into an OpenAI vector store.
+Scrapes a public help center, normalizes each article to Markdown, and syncs only the changes into an OpenAI vector store.
 
 ## Setup
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.sample .env                                # then set API_KEY to an OpenAI key
 ```
 
 ## Run locally
 
 ```bash
-python main.py        # writes data/articles/<slug>.md
+python main.py
 ```
+
+Writes `data/articles/<slug>.md`, uploads the delta to the `help-center-kb` vector store (created on first run) and logs `added / updated / skipped`. Exits 0 on success, non-zero if any upload failed.
+
+## How it works
+
+- **Delta:** each file in the store carries a SHA-256 of its content and chunk settings. Matching hash: skipped. Different: the new version is uploaded first, then the old one is deleted. No database or local state is needed.
+- **Safety:** an incomplete crawl aborts the run, so a Zendesk outage can never delete good articles.
+- **Chunking:** 800 tokens with a 200-token overlap. About 90% of article sections are under 700 tokens, so a how-to section usually stays in one chunk. The article URL is repeated under every section, so any retrieved chunk can be cited. The API does not report chunk counts; the logged number is computed from these settings.
 
 ## Tests
 
