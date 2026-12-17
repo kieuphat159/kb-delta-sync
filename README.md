@@ -29,6 +29,9 @@ docker run -e API_KEY=... main.py
 
 `deploy/gcp.sh` deploys the image to Google Cloud Run Jobs and schedules it every day at 02:00 UTC. The key lives in Secret Manager and each run's log goes to a public bucket.
 
+- [Latest run log](https://storage.googleapis.com/kb-delta-sync-121623-logs/latest.log)
+- [Initial load log](https://storage.googleapis.com/kb-delta-sync-121623-logs/initial-load.log) (run locally; 3 of the 399 articles were already there from a trial)
+
 ## How it works
 
 - **Delta:** each file in the store carries a SHA-256 of its content and chunk settings. Matching hash: skipped. Different: the new version is uploaded first, then the old one is deleted. No database or local state is needed.
