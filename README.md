@@ -42,7 +42,7 @@ Asked in the OpenAI Playground (`gpt-6-luna`) with the system prompt from the br
 
 - **Delta:** each file in the store carries a SHA-256 of its content and chunk settings. Matching hash: skipped. Different: the new version is uploaded first, then the old one is deleted. No database or local state is needed.
 - **Safety:** an incomplete crawl aborts the run, so a Zendesk outage can never delete good articles.
-- **Chunking:** 800 tokens with a 200-token overlap. About 90% of article sections are under 700 tokens, so a how-to section usually stays in one chunk. The article URL is repeated under every section, so any retrieved chunk can be cited. The API does not report chunk counts; the logged number is computed from these settings.
+- **Chunking:** 800 tokens with a 200-token overlap. About 90% of article sections are under 700 tokens, so a how-to section usually stays in one chunk. The article URL is repeated under every section, so nearly every retrieved chunk can be cited (only the tail of a very long section may lack it). The API does not report chunk counts; the logged number is computed from these settings.
 
 ## Tests
 
