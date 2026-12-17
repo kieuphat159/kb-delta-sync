@@ -2,6 +2,8 @@
 
 Scrapes a public help center, normalizes each article to Markdown, and syncs only the changes into an OpenAI vector store.
 
+> **Time spent:** the build stayed within the 8-hour scope. The gap in the commit history is mostly waiting for a payment card to get OpenAI Playground access.
+
 ## Setup
 
 ```bash
