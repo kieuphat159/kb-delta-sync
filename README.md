@@ -32,6 +32,12 @@ docker run -e API_KEY=... main.py
 - [Latest run log](https://storage.googleapis.com/kb-delta-sync-121623-logs/latest.log)
 - [Initial load log](https://storage.googleapis.com/kb-delta-sync-121623-logs/initial-load.log) (run locally; 3 of the 399 articles were already there from a trial)
 
+## Sanity check
+
+Asked in the OpenAI Playground (`gpt-6-luna`) with the system prompt from the brief and File search pointed at the `help-center-kb` store:
+
+![The assistant explains how to add a YouTube video and cites the article URL](assets/sanity_check.png)
+
 ## How it works
 
 - **Delta:** each file in the store carries a SHA-256 of its content and chunk settings. Matching hash: skipped. Different: the new version is uploaded first, then the old one is deleted. No database or local state is needed.
