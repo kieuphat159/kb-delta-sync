@@ -32,6 +32,10 @@ docker run -e API_KEY=... main.py
 - [Latest run log](https://storage.googleapis.com/kb-delta-sync-121623-logs/latest.log)
 - [Initial load log](https://storage.googleapis.com/kb-delta-sync-121623-logs/initial-load.log) (run locally; 3 of the 399 articles were already there from a trial)
 
+A manually triggered run (08:30) and the first scheduled run (09:00, UTC+7) in Cloud Logging:
+
+![Cloud Logging shows both runs scraping 399 articles, skipping all unchanged ones and exiting 0](assets/job_logs.png)
+
 ## Sanity check
 
 Asked in the OpenAI Playground (`gpt-6-luna`) with the system prompt from the brief and File search pointed at the `help-center-kb` store:
